@@ -1,6 +1,7 @@
 import { FIRST_YEAR } from "./calendar.ts";
 import { count, type Counted, type Length, lengthInWords, type Step, type Way } from "./count.ts";
 import { type Day, day, InputError, iso, parseDay, words } from "./day.ts";
+import { lateDays } from "./late.ts";
 import { NOT_ANSWERED, type Rule, RULES } from "./rules.ts";
 
 /** The day on which the law texts and rulings were read. Later changes aren't in here. */
@@ -20,6 +21,8 @@ export interface LastDay {
   lastDay: string;
   /** Another reading of the law gives this later day. It isn't the answer. */
   laterReading?: { lastDay: string; why: string[] };
+  /** Three more working days with a fine, or why none are given. They're a way out, not the deadline. */
+  late: { days: string[]; article: string } | { none: string };
   steps: Step[];
   /** What could move the end later and isn't counted. Nothing here can move it earlier. */
   notes: string[];
@@ -114,6 +117,7 @@ export function lastDay(ruleId: string, facts: Facts): LastDay | CantSay {
     rule: rule.id,
     lastDay: iso(result.end),
     ...(result.later && { laterReading: { lastDay: iso(result.later.end), why: result.later.why } }),
+    late: "none" in rule.late ? rule.late : { days: lateDays(result.end, closed).map(iso), article: rule.late.article },
     steps,
     notes,
     lawRead: LAW_READ,
