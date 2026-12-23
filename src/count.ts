@@ -32,8 +32,8 @@ export interface Counted {
 
 const SATURDAY =
   "CC 279(e) moves an end on a Sunday or public holiday and doesn't mention Saturdays. " +
-  "Most rulings read here treat Saturday the same (STJ 1991, STA 2007, STJ 2018), " +
-  "but the STJ held in 2004 that a claim had expired on a Saturday.";
+  "Three rulings read here treat Saturday the same (STJ 13 March 1991, STA 28 November 2007, and the Relação de Lisboa " +
+  "as quoted in STJ 5 December 2018). But the STJ held on 22 September 2004 that a claim had expired on a Saturday.";
 
 const FIRST_WORKING_DAY_IN_HOLIDAYS =
   "The end moves to the first working day (CPC 138(2)), and that day is in the court holidays. " +

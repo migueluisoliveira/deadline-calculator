@@ -56,8 +56,8 @@ const months = (n: number): Length => ({ n, unit: "months" });
 const years = (n: number): Length => ({ n, unit: "years" });
 
 const LIMITATION =
-  "The end is in the court holidays. The STJ (14 February 1996, 22 September 2004) and the STA (28 November 2007) " +
-  "let a limitation period end there. The parties in the 2004 case also cite an STJ ruling of 1999 that moved it to after them.";
+  "The end is in the court holidays. The STJ let a limitation period end there (14 February 1996, 22 September 2004), " +
+  "and the STA agrees (28 November 2007). The parties in the 2004 case also cite an STJ ruling of 1999 that moved it to after them.";
 const URGENT_ACTION =
   "The end is in the court holidays, and cases of this kind are urgent. Inside an urgent case the end doesn't move " +
   "(STJ 1/2021). No ruling read here says whether that also holds for the deadline to start one.";
